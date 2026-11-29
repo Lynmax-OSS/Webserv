@@ -46,6 +46,8 @@ LocationConfig	parseLocationBlock(std::vector<std::string> tokens, size_t &i)
 		}
 		i++;
 	}
+	if (i >= tokens.size())
+    	throw ConfigException("Missing closing '}' for location block");
 	i++;
 	return (local);
 }
@@ -123,6 +125,8 @@ ServerConfig parseServerBlock(const std::vector<std::string> &tokens, size_t &i)
 		}
 		i++;
 	}
+	if (i >= tokens.size())
+   		throw ConfigException("Missing closing '}' for server block");
 	i++;
 	return (config);
 }
